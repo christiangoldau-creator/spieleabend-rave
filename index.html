@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KARTENHAUS · Rave & Cards · 07.07.</title>
+<meta name="description" content="Kein Kongress. Kein Elevator-Pitch. Nur Karten, Bass und du. Anmeldung zur Party am 07.07.2026.">
+<style>
+  :root{
+    --bg:#050505;
+    --ink:#f4f4f0;
+    --magenta:#ff007a;
+    --cyan:#00f0ff;
+    --acid:#c6ff00;
+    --violet:#7a2bff;
+    --muted:#8a8a8a;
+    --card:#0e0e10;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* animated neon gradient glow */
+  body::before{
+    content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(40vw 40vw at 15% 20%, rgba(255,0,122,.35), transparent 60%),
+      radial-gradient(45vw 45vw at 85% 15%, rgba(0,240,255,.28), transparent 60%),
+      radial-gradient(50vw 50vw at 50% 90%, rgba(122,43,255,.30), transparent 60%);
+    filter:blur(20px);
+    animation:drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{transform:translate(0,0) scale(1)}
+    100%{transform:translate(-4%,3%) scale(1.15)}
+  }
+  /* film grain */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .wrap{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:28px 22px 80px}
+
+  /* top ticker */
+  .ticker{
+    position:relative;z-index:2;border-top:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c;
+    background:#000;overflow:hidden;white-space:nowrap;
+    font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px;
+  }
+  .ticker span{display:inline-block;padding:9px 0;animation:scroll 22s linear infinite}
+  .ticker b{color:var(--acid)}
+  .ticker i{color:var(--magenta);font-style:normal}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .kicker{
+    display:inline-block;margin:34px 0 10px;padding:6px 12px;
+    border:1px solid var(--cyan);color:var(--cyan);
+    font-size:11px;letter-spacing:.35em;text-transform:uppercase;font-weight:700;
+  }
+  h1{
+    font-size:clamp(52px,15vw,150px);line-height:.86;margin:0;
+    font-weight:900;letter-spacing:-.03em;text-transform:uppercase;
+    background:linear-gradient(92deg,var(--magenta),var(--cyan) 55%,var(--acid));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 .suits{
+    -webkit-text-fill-color:initial;color:var(--ink);
+    display:block;font-size:.28em;letter-spacing:.1em;margin-top:.35em;font-weight:800;
+  }
+  .lead{
+    font-size:clamp(17px,2.6vw,23px);line-height:1.5;max-width:620px;margin:26px 0 0;color:#d6d6d6;
+  }
+  .lead b{color:var(--acid);font-weight:800}
+
+  /* facts row */
+  .facts{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 8px}
+  .fact{
+    flex:1 1 150px;border:1px solid #1e1e1e;background:var(--card);
+    padding:16px 18px;border-radius:14px;
+  }
+  .fact .lbl{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .fact .val{font-size:20px;font-weight:800;margin-top:6px}
+  .fact .val small{display:block;font-size:12px;color:var(--cyan);font-weight:600;margin-top:3px}
+
+  /* countdown */
+  .count{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap}
+  .count .u{
+    flex:1 1 70px;text-align:center;border:1px solid #222;border-radius:14px;
+    padding:16px 6px;background:linear-gradient(180deg,#111,#070707);
+  }
+  .count .n{font-size:clamp(28px,7vw,44px);font-weight:900;color:var(--magenta);line-height:1}
+  .count .k{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+  section.rsvp{margin-top:56px}
+  h2{
+    font-size:clamp(30px,7vw,56px);margin:0 0 6px;font-weight:900;text-transform:uppercase;
+    letter-spacing:-.02em;
+  }
+  h2 em{font-style:normal;color:var(--magenta)}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:15px}
+
+  form{display:grid;gap:16px}
+  .row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  input,select,textarea{
+    width:100%;background:#0c0c0e;border:1px solid #262626;color:var(--ink);
+    padding:14px 15px;border-radius:12px;font-size:16px;font-family:inherit;transition:border .15s,box-shadow .15s;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.15);
+  }
+  textarea{min-height:96px;resize:vertical}
+  .btn{
+    appearance:none;cursor:pointer;border:none;border-radius:12px;padding:18px 24px;
+    font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#000;
+    background:linear-gradient(92deg,var(--magenta),var(--acid));
+    transition:transform .1s,filter .15s;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(1px)}
+  .note{font-size:12px;color:var(--muted);margin-top:2px}
+  .ok{
+    display:none;border:1px solid var(--acid);background:rgba(198,255,0,.08);
+    color:var(--acid);padding:16px 18px;border-radius:12px;font-weight:700;
+  }
+  footer{margin-top:70px;padding-top:22px;border-top:1px solid #1a1a1a;color:var(--muted);font-size:12px;letter-spacing:.05em}
+  footer .suit{color:var(--magenta)}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <span>
+    ♠ NO PITCH DECKS &nbsp; <i>♥</i> &nbsp; NUR KARTEN, BASS &amp; DU &nbsp; <b>♦</b> &nbsp; LOCATION WIRD 24H VORHER GEDROPPT &nbsp; ♣ &nbsp; SNACKS: LAKTOSE- &amp; GLUTENFREI &nbsp; <i>♥</i> &nbsp; 07 · 07 · 2026 &nbsp; <b>♠</b> &nbsp;
+    ♠ NO PITCH DECKS &nbsp; <i>♥</i> &nbsp; NUR KARTEN, BASS &amp; DU &nbsp; <b>♦</b> &nbsp; LOCATION WIRD 24H VORHER GEDROPPT &nbsp; ♣ &nbsp; SNACKS: LAKTOSE- &amp; GLUTENFREI &nbsp; <i>♥</i> &nbsp; 07 · 07 · 2026 &nbsp; <b>♠</b> &nbsp;
+  </span>
+</div>
+
+<div class="wrap">
+  <span class="kicker">Invite only · Berlin</span>
+  <h1>KARTEN&shy;HAUS
+    <span class="suits">♠ ♥ ♦ ♣ &nbsp; RAVE &amp; CARDS</span>
+  </h1>
+
+  <p class="lead">
+    Ein Abend zwischen Afterwork und Afterhour. Kein Kongress, kein Elevator-Pitch –
+    nur <b>Karten, Bass und die richtigen Leute</b>. Bring dein schärfstes Pokerface
+    und deine ruhige Hand. Der Rest kommt von selbst.
+  </p>
+
+  <div class="facts">
+    <div class="fact"><div class="lbl">Datum</div><div class="val">Di, 07.07.<small>2026</small></div></div>
+    <div class="fact"><div class="lbl">Doors</div><div class="val">19:00<small>bis 24:00 Uhr</small></div></div>
+    <div class="fact"><div class="lbl">Location</div><div class="val">???<small>Drop: 06.07.</small></div></div>
+    <div class="fact"><div class="lbl">Dresscode</div><div class="val">All Black<small>+ ein Ass im Ärmel</small></div></div>
+  </div>
+
+  <div class="count" id="count" aria-label="Countdown">
+    <div class="u"><div class="n" id="d">–</div><div class="k">Tage</div></div>
+    <div class="u"><div class="n" id="h">–</div><div class="k">Std</div></div>
+    <div class="u"><div class="n" id="m">–</div><div class="k">Min</div></div>
+    <div class="u"><div class="n" id="s">–</div><div class="k">Sek</div></div>
+  </div>
+
+  <section class="rsvp">
+    <h2>Sichere dir <em>deinen Platz</em> am Tisch</h2>
+    <p class="sub">Plätze sind limitiert. Ohne Anmeldung kein Einlass — so einfach ist das.</p>
+
+    <form id="rsvpForm">
+      <div class="row">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" required autocomplete="name" placeholder="Dein Name">
+        </div>
+        <div>
+          <label for="email">E-Mail</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="du@mail.de">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="status">Bist du dabei?</label>
+          <select id="status" name="status">
+            <option value="Bin dabei 🔥">Bin dabei 🔥</option>
+            <option value="Vielleicht 👀">Vielleicht 👀</option>
+            <option value="Kann leider nicht 💔">Kann leider nicht 💔</option>
+          </select>
+        </div>
+        <div>
+          <label for="guests">Anzahl Personen</label>
+          <select id="guests" name="guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="msg">Nachricht / Lieblingsspiel (optional)</label>
+        <textarea id="msg" name="msg" placeholder="Ich bring Poker-Chips und Uno mit …"></textarea>
+      </div>
+      <button class="btn" type="submit">Anmeldung abschicken ♠</button>
+      <p class="note" id="note">Deine Anmeldung geht direkt an den Gastgeber.</p>
+      <div class="ok" id="ok">Yes! Deine Anmeldung ist raus. Wir sehen uns am Tisch. ♥</div>
+    </form>
+  </section>
+
+  <footer>
+    KARTENHAUS <span class="suit">♠</span> Rave &amp; Cards · 07.07.2026 · Berlin ·
+    Eine Einladung von Christian. Kein kommerzielles Event.
+  </footer>
+</div>
+
+<script>
+  /* ====== KONFIG ======
+     Für echtes Sammeln der Antworten in einer Tabelle/Inbox:
+     1. Kostenloses Formular auf https://formspree.io anlegen
+     2. Die Endpoint-URL (z. B. https://formspree.io/f/abcdxyz) unten eintragen.
+     Solange leer, öffnet sich stattdessen die E-Mail-App an den Gastgeber. */
+  const FORMSPREE_ENDPOINT = "";           // <-- hier deine Formspree-URL eintragen
+  const HOST_EMAIL = "christian.goldau@medumio.de"; // <-- Ziel für die Fallback-Mail
+
+  /* ====== COUNTDOWN ====== */
+  const target = new Date("2026-07-07T19:00:00+02:00").getTime();
+  function tick(){
+    const diff = target - Date.now();
+    if (diff <= 0){ document.getElementById("count").innerHTML =
+      '<div class="u" style="flex:1"><div class="n">LIVE</div><div class="k">Es geht los</div></div>'; return; }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor(diff%86400000/3600000);
+    const m = Math.floor(diff%3600000/60000);
+    const s = Math.floor(diff%60000/1000);
+    const p = n => String(n).padStart(2,"0");
+    document.getElementById("d").textContent = d;
+    document.getElementById("h").textContent = p(h);
+    document.getElementById("m").textContent = p(m);
+    document.getElementById("s").textContent = p(s);
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ====== ANMELDUNG ====== */
+  const form = document.getElementById("rsvpForm");
+  form.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    if (FORMSPREE_ENDPOINT){
+      try{
+        const res = await fetch(FORMSPREE_ENDPOINT,{
+          method:"POST",
+          headers:{ "Accept":"application/json" },
+          body:new FormData(form)
+        });
+        if(!res.ok) throw new Error("Formspree "+res.status);
+        form.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);
+        document.getElementById("note").style.display="none";
+        document.getElementById("ok").style.display="block";
+      }catch(err){
+        alert("Uff, das Abschicken hat nicht geklappt. Versuch es später nochmal oder schreib direkt an "+HOST_EMAIL);
+      }
+    } else {
+      /* Fallback ohne Backend: E-Mail an den Gastgeber vorbereiten */
+      const subject = encodeURIComponent("KARTENHAUS RSVP – "+(data.name||""));
+      const body = encodeURIComponent(
+        "Name: "+data.name+
+        "\nE-Mail: "+data.email+
+        "\nStatus: "+data.status+
+        "\nPersonen: "+data.guests+
+        "\nNachricht: "+(data.msg||"—"));
+      window.location.href = "mailto:"+HOST_EMAIL+"?subject="+subject+"&body="+body;
+      document.getElementById("note").style.display="none";
+      document.getElementById("ok").style.display="block";
+    }
+  });
+</script>
+</body>
+</html>
